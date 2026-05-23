@@ -1,9 +1,14 @@
 using LibraryManagementEFCore.Data;
+using LibraryManagementEFCore.Repositories;
 using Microsoft.EntityFrameworkCore;
+using LibraryManagementEFCore.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+builder.Services.AddScoped<IGenreRepository, GenreRepository>();
 
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(
